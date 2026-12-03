@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Superbook</title>
+<meta name="description" content="Press Right Option + period and Superbook answers whatever is on your screen, in a small window in the corner. A Mac menu bar app.">
+<meta name="theme-color" content="#f6f4ef">
+<link rel="icon" href="favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://beckettclarke.ca/superbook/">
+<meta property="og:title" content="Superbook">
+<meta property="og:description" content="Ask about anything on your screen. A Mac menu bar app.">
+<meta property="og:image" content="https://beckettclarke.ca/superbook/icon.png">
+
+<!-- Posthog Analytics -->
+<script>
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init Ie Ts Ms Ee Es Rs capture Ge calculateEventProperties Os register register_once register_for_session unregister unregister_for_session js getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey canRenderSurveyAsync identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty Ds Fs createPersonProfile Ls Ps opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing Cs debug I As getPageViewId captureTraceFeedback captureTraceMetric".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  posthog.init('phc_r0npcFJURhQDqmuHut0uUifgFbigkTfH3j2NM7bGhFT', {
+      api_host: 'https://us.i.posthog.com',
+      defaults: '2025-05-24',
+      person_profiles: 'always',
+  })
+  posthog.register({ product: 'superbook' })
+</script>
+
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --card: #ffffff;
+    --ink: #141414;
+    --muted: #6b6862;
+    --line: #e3dfd6;
+    --accent: #e5484d;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111110;
+      --card: #1b1b1a;
+      --ink: #f2f0ec;
+      --muted: #9a968e;
+      --line: #2c2b29;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 680px; margin: 0 auto; padding: 72px 20px 48px; }
+  a { color: inherit; }
+
+  .hero { text-align: center; }
+  .hero img { width: 128px; height: 128px; display: block; margin: 0 auto 18px; }
+  h1 { font-size: 44px; line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 12px; font-weight: 700; }
+  .lede { font-size: 19px; color: var(--muted); margin: 0 auto 28px; max-width: 30em; text-wrap: balance; }
+  .download {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--ink); color: var(--bg); text-decoration: none;
+    font-weight: 600; font-size: 16px; padding: 13px 22px; border-radius: 999px;
+    transition: transform .15s ease, opacity .15s ease;
+  }
+  .download:hover { opacity: .88; }
+  .download:active { transform: scale(.98); }
+  .download svg { width: 18px; height: 18px; }
+  .meta { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+
+  /* A sketch of the app at work: a question on screen, the answer in the corner. */
+  .demo {
+    position: relative; margin: 56px 0 0; height: 300px; border-radius: 14px; overflow: hidden;
+    background: var(--card); border: 1px solid var(--line);
+  }
+  .demo .bar { height: 30px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 6px; padding: 0 12px; }
+  .demo .bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+  .demo .page { padding: 26px 28px; }
+  .demo .q { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+  .demo .problem { font: 22px/1.3 "New York", "Iowan Old Style", Georgia, serif; margin: 0 0 18px; }
+  .demo .choices { display: grid; gap: 7px; font-size: 14px; color: var(--muted); }
+  .demo .answer {
+    position: absolute; right: 12px; bottom: 12px; width: 210px;
+    background: var(--card); padding: 11px 13px; border-radius: 9px;
+    font-size: 12.5px; line-height: 1.45; opacity: .72;
+  }
+  .demo .boxed {
+    display: inline-block; border: 1.5px solid currentColor; padding: 1px 7px; margin-bottom: 6px;
+    font: 15px "New York", "Iowan Old Style", Georgia, serif;
+  }
+  .demo kbd {
+    position: absolute; left: 28px; bottom: 18px; font: 12px ui-monospace, Menlo, monospace;
+    color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px;
+  }
+
+  section { margin-top: 56px; }
+  h2 { font-size: 22px; letter-spacing: -0.01em; margin: 0 0 16px; }
+  .features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .feature { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .feature b { display: block; margin-bottom: 4px; }
+  .feature span { color: var(--muted); font-size: 14.5px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  td { padding: 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td:first-child { white-space: nowrap; padding-right: 24px; width: 1%; }
+  td kbd { font: 13px ui-monospace, Menlo, monospace; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 2px 7px; }
+  td:last-child { color: var(--muted); }
+
+  ol { padding-left: 1.2em; margin: 0; }
+  ol li { margin-bottom: 8px; }
+  ol li span { color: var(--muted); }
+
+  footer { max-width: 680px; margin: 0 auto; padding: 24px 20px 56px; color: var(--muted); font-size: 13px; display: flex; gap: 16px; flex-wrap: wrap; }
+  footer a { color: var(--muted); }
+
+  @media (max-width: 560px) {
+    main { padding-top: 48px; }
+    h1 { font-size: 36px; }
+    .lede { font-size: 17px; }
+    .features { grid-template-columns: 1fr; }
+    .demo { height: 320px; }
+    .demo .page { padding: 20px; }
+    .demo kbd { display: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <img src="icon.png" alt="" width="128" height="128">
+    <h1>Superbook</h1>
+    <p class="lede">Press <b>Right&nbsp;⌥&nbsp;.</b> and Superbook answers whatever is on your screen, in a small window in the corner.</p>
+    <a class="download" href="https://slop.beckettclarke.ca/superbook/updates/Superbook.dmg" id="download">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
+      Download for Mac
+    </a>
+    <p class="meta" id="meta">macOS 14 or later · Notarized by Apple</p>
+  </div>
+
+  <div class="demo" aria-hidden="true">
+    <div class="bar"><i></i><i></i><i></i></div>
+    <div class="page">
+      <p class="q">Question 4 of 10</p>
+      <p class="problem">Solve for x: 2x + 3 = 11</p>
+      <div class="choices"><span>A. 3</span><span>B. 7</span><span>C. 4</span><span>D. 5.5</span></div>
+    </div>
+    <kbd>Right ⌥ .</kbd>
+    <div class="answer">
+      <span class="boxed">C</span><br>
+      Subtract 3 from both sides to get 2x = 8, then divide by 2: x = 4.
+    </div>
+  </div>
+
+  <section>
+    <h2>What it does</h2>
+    <div class="features">
+      <div class="feature"><b>One key</b><span>It screenshots the screen you're on and sends it to the AI model you pick.</span></div>
+      <div class="feature"><b>Answer first</b><span>A specific answer comes boxed at the top, with a short explanation below.</span></div>
+      <div class="feature"><b>Math that renders</b><span>Equations come out properly typeset, not as raw LaTeX.</span></div>
+      <div class="feature"><b>Stays out of the way</b><span>No border or shadow, adjustable opacity, and it matches whatever is behind it. Hidden from screen sharing.</span></div>
+      <div class="feature"><b>Expert mode</b><span>A second, stronger model for hard questions, on its own shortcut.</span></div>
+      <div class="feature"><b>Several screens at once</b><span>Collect screenshots first, then ask one question about all of them.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Shortcuts</h2>
+    <table>
+      <tr><td><kbd>Right ⌥ .</kbd></td><td>Ask about the screen</td></tr>
+      <tr><td><kbd>Right ⌘ Right ⌥ .</kbd></td><td>Ask the expert model</td></tr>
+      <tr><td><kbd>Right ⇧ Right ⌥ .</kbd></td><td>Add a screenshot, ask later</td></tr>
+      <tr><td><kbd>Right ⌥ ,</kbd> <kbd>Right ⌥ /</kbd></td><td>Scroll a long answer</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>Dismiss</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Getting started</h2>
+    <ol>
+      <li>Open the download and drag Superbook into Applications.</li>
+      <li>Allow Accessibility and Screen Recording when macOS asks. <span>The first is for the shortcut, the second for the screenshot.</span></li>
+      <li>Enter your license key in Settings → License.</li>
+      <li>Paste an <a href="https://openrouter.ai/keys">OpenRouter</a> API key in Settings → General. <span>You pay OpenRouter directly for what you use; Superbook shows the cost of every question.</span></li>
+    </ol>
+  </section>
+</main>
+<footer>
+  <span>© <span id="year">2026</span> Beckett Clarke</span>
+  <a href="https://beckettclarke.ca/">beckettclarke.ca</a>
+</footer>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  // Show the current version from the update feed the app itself uses.
+  fetch('https://slop.beckettclarke.ca/superbook/updates/updates.json', { cache: 'no-store' })
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(feed => {
+      const latest = (Array.isArray(feed) ? feed : [feed])[0];
+      const mb = latest.size ? ` · ${(latest.size / 1e6).toFixed(1)} MB` : '';
+      document.getElementById('meta').textContent = `Version ${latest.version} · macOS 14 or later · Notarized by Apple${mb}`;
+    })
+    .catch(() => {});
+  document.getElementById('download').addEventListener('click', () => {
+    if (window.posthog) posthog.capture('superbook_download');
+  });
+</script>
+</body>
+</html>
