@@ -1,0 +1,30 @@
+# website
+
+Personal site at beckettclarke.ca. Static content deployed via GitHub Pages
+from the `live` branch — committing to `main` does not change the live site.
+
+
+
+<!-- BEGIN AGENT GIT RULES — managed by ~/.config/agent-rules/git.md; edit there and run `agent-rules-sync` -->
+## Git: how to commit, and how to publish
+
+Committing is not publishing. Commit freely; publishing is a separate step the user asks for.
+
+**When a task is done and the code builds, commit it — don't wait to be asked:**
+
+1. `git add` **only the files your task changed**. Never `git add -A` or `git add .` — another session may have unrelated changes in the tree.
+2. Commit with a plain, present-tense message describing the change for a human (e.g. "Add path suggestions to the prompt"). One commit per task; split clearly unrelated work into separate commits. Never add AI co-author or "Generated with" lines.
+3. `git push origin main`.
+
+Work goes straight to `main`. Do **not** create branches on your own. If the user wants a risky overhaul kept separate, they start a worktree/branch and tell you so. If you are already on a branch, commit there and push that branch — don't switch branches on your own.
+
+**Before pushing to `main`, make sure pushing to `main` does not publish anything.** In these repos it doesn't — sites deploy from the `live` branch. But a repo you've just cloned or created may not be set up that way yet. If pushing to `main` would deploy a site — GitHub Pages set to "Deploy from branch: `main`", or a workflow with `on: push: branches: [main]` that deploys — then do **not** push your work to `main`: it would publish unverified. Instead, commit locally, tell the user the repo isn't on the `live` split yet, and either set up the split first (move its deploy to a `live` branch, starting `live` at what's public now) or wait for the user. When in doubt, commit locally and ask before the first push.
+
+**Publishing is the user's call, never automatic:**
+
+- Websites deploy from the `live` branch, not `main`. Pushing to `main` never changes a live site. When the user says to publish a site, run `ship site` from inside the repo (preview locally first if you can).
+- Apps reach users only through a tagged release. Follow the repo's own release steps, and only when the user asks.
+- `ship` with no arguments shows this repo's status (uncommitted / unpushed / unshipped); `ship report` shows every repo.
+
+A git hook on this Mac strips AI-attribution lines from commit messages and blocks accidental pushes to `live`, so these rules hold for every agent, tool and account. Don't rely on the hook — follow the rules anyway.
+<!-- END AGENT GIT RULES -->
