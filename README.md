@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://beckettclarke.ca"><img src="https://img.shields.io/badge/beckettclarke.ca-visit-ff9a1f?style=for-the-badge&labelColor=0d0c0b" alt="Visit beckettclarke.ca"></a>
   <a href="https://github.com/beckettclarke/website/actions/workflows/static.yml"><img src="https://img.shields.io/github/actions/workflow/status/beckettclarke/website/static.yml?branch=main&style=for-the-badge&label=deploy&labelColor=0d0c0b&color=6fd08c" alt="Deploy status"></a>
-  <img src="https://img.shields.io/badge/version-12-f2ede6?style=for-the-badge&labelColor=0d0c0b" alt="Version 12">
+  <img src="https://img.shields.io/badge/version-13-f2ede6?style=for-the-badge&labelColor=0d0c0b" alt="Version 13">
   <img src="https://img.shields.io/badge/framework-none-f2ede6?style=for-the-badge&labelColor=0d0c0b" alt="No framework">
 </p>
 
@@ -40,8 +40,9 @@
 
 | | App | | |
 |:-:|---|---|:-:|
-| <img src="icons/docket.png" width="36"> | **Docket** | Every receipt, organized. An iPhone app for receipts. | `Coming soon` |
+| <img src="icons/tuffagent.png" width="36"> | [**TuffAgent**](https://agent.beckettclarke.ca) | A browser agent in your sidebar, for Chrome and Firefox. | `Extension` |
 | <img src="icons/tufflyrics.png" width="36"> | [**TuffLyrics**](https://tufflyrics.beckettclarke.ca) | Real-time, word-by-word synced lyrics for Spotify. | `Web` |
+| <img src="icons/bterm.png" width="36"> | [**bterm**](https://term.beckettclarke.ca) | A small, fast, native terminal for macOS, with tabs, splits and a command palette. | `macOS` |
 | <img src="icons/pastezonefull.png" width="36"> | [**Pastezone**](https://pastezone.beckettclarke.ca) | A scratchpad for text, with Markdown and export. | `Web` |
 | <img src="icons/imagesnapfull.png" width="36"> | [**Imagesnap**](https://beckettclarke.github.io/imagesnap) | Convert images between PNG, JPG, ICO, WEBP and GIF in the browser. | `Web` |
 | <img src="icons/socials/macosicons.png" width="36"> | [**macOS Icons**](https://beckettclarke.ca/macicons/) | 36 custom app icons for macOS, free to download. | `Free` |
@@ -79,7 +80,7 @@ website/
 ├── index.html            ← the shell: header, footer, lightbox, toast
 ├── 404.html              ← turns /any/path into /#/any/path for the router
 ├── router.js             ← path → pages/<route>.html, transitions, scroll restore
-├── scripts.js            ← nav, reveals, filmstrip, chips, lightbox, macOS icon picker
+├── scripts.js            ← nav, reveals, hero, work stage, filmstrip, chips, lightbox, macOS icon picker
 ├── flexkit.js / .css     ← tiny helpers: get.id(), log(), attribute layout utilities
 ├── header.html           ← nav, loaded into <header>
 ├── footer.html           ← footer, loaded into <footer>
@@ -90,7 +91,7 @@ website/
 │   └── …
 ├── fragments.js          ← generated bundle of every fragment (for file://)
 ├── build-fragments.py    ← regenerates fragments.js
-├── css/                  ← global, header, home and page styles
+├── css/                  ← global, header, home and page styles, plus motion.css
 ├── icons/  res/          ← logos, app icons, bento art, previews
 └── .github/workflows/    ← deploys to GitHub Pages on push to main
 ```
@@ -105,7 +106,10 @@ website/
 - **Links like `/#work`** go home first, then scroll to the section once it's loaded.
 - **Cloudflare-safe emails.** Cloudflare's email obfuscation doesn't run inside injected HTML, so `scripts.js` decodes those links itself.
 - **Respects reduced motion.** Animations, reveals and the film grain calm down under `prefers-reduced-motion`.
-- **Cache busting.** CSS and JS are loaded with `?v=12.0.3`. Bump it in `index.html` when shipping changes.
+- **Work is a list with one stage.** Each project keeps its picture beside its row in `pages/home.html`. On a wide screen with a pointer the pictures share one cell and only the active one shows; on phones and touch screens each project is a card.
+- **The hero photo changes.** `pages/home.html` lists a handful of photos in `.hero-bg`; `scripts.js` shows one at random each time the site loads, never the same one twice in a row. Add or remove an `<img data-src>` line to change the set.
+- **One motion system.** Every animation uses the curves and speeds set in `css/global.css`; the moving parts live in `css/motion.css`. Page changes use view transitions where the browser has them and a plain fade where it doesn't.
+- **Cache busting.** CSS and JS are loaded with `?v=13.2.4`. Bump it in `index.html` when shipping changes.
 - **Design tokens.** Warm ink `#0d0c0b`, paper `#f2ede6` and one ember accent `#ff9a1f`, set in Satoshi and IBM Plex Mono.
 
 </details>
