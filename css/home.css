@@ -790,6 +790,17 @@
 .tl-win video { width: 100%; height: 100%; object-fit: cover; }
 .app-hero:hover .tl-win { transform: translateY(-1.6cqw); }
 
+/* TuffAgent: the same treatment, a warm glow and the agent at work in a browser */
+.ta-art {
+  background:
+    radial-gradient(55% 70% at 75% 95%, rgba(240, 140, 40, .3), transparent 70%),
+    radial-gradient(50% 60% at 15% 20%, rgba(255, 255, 255, .05), transparent 70%),
+    linear-gradient(#141210, #0b0a09);
+}
+.ta-logo { width: 6cqw; height: 6cqw; border-radius: 23%; }
+.ta-win { aspect-ratio: 1400 / 778; }
+.ta-win img { width: 100%; height: 100%; object-fit: cover; }
+
 /* ---- A smaller card: a third of the row, quieter caption ---- */
 /* Plain: no picture, just the icon, name and Open, in an outlined card */
 .app-plain figcaption {
