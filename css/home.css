@@ -799,6 +799,14 @@
   border-radius: var(--radius);
   transition: background-color .35s var(--ease), border-color .35s var(--ease);
 }
+/* Plain cards sit three to a row, all the same height; narrower, they stack */
+.app-hero.app-plain { grid-column: span 2; display: flex; flex-direction: column; }
+.app-plain figcaption { flex: 1; }
+@media (max-width: 1099px) {
+  .app-hero.app-plain { grid-column: 1 / -1; }
+  /* Stacked plain cards sit closer together than the big picture cards */
+  .app-plain + .app-plain { margin-top: calc(12px - clamp(32px, 3.6vw, 44px)); }
+}
 @media (hover: hover) {
   .app-plain:hover figcaption { background-color: rgba(242, 237, 230, .035); border-color: var(--ghost); }
 }
@@ -1039,8 +1047,6 @@
 @media (max-width: 720px) {
   .app-hero,
   .app-hero.app-mini { grid-column: 1 / -1; }
-  /* Stacked plain cards sit closer together than the big picture cards */
-  .app-plain + .app-plain { margin-top: calc(12px - clamp(32px, 3.6vw, 44px)); }
 }
 @media (max-width: 420px) {
   .app-hero figcaption { gap: 12px; }

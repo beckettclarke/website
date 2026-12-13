@@ -42,6 +42,7 @@
 |:-:|---|---|:-:|
 | <img src="icons/docket.png" width="36"> | **Docket** | Every receipt, organized. An iPhone app for receipts. | `Coming soon` |
 | <img src="icons/tufflyrics.png" width="36"> | [**TuffLyrics**](https://tufflyrics.beckettclarke.ca) | Real-time, word-by-word synced lyrics for Spotify. | `Web` |
+| <img src="icons/bterm.png" width="36"> | [**bterm**](https://term.beckettclarke.ca) | A small, fast, native terminal for macOS, with tabs, splits and a command palette. | `macOS` |
 | <img src="icons/pastezonefull.png" width="36"> | [**Pastezone**](https://pastezone.beckettclarke.ca) | A scratchpad for text, with Markdown and export. | `Web` |
 | <img src="icons/imagesnapfull.png" width="36"> | [**Imagesnap**](https://beckettclarke.github.io/imagesnap) | Convert images between PNG, JPG, ICO, WEBP and GIF in the browser. | `Web` |
 | <img src="icons/socials/macosicons.png" width="36"> | [**macOS Icons**](https://beckettclarke.ca/macicons/) | 36 custom app icons for macOS, free to download. | `Free` |
