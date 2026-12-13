@@ -476,6 +476,7 @@
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 2;
   border-radius: inherit;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);
   pointer-events: none;
@@ -505,12 +506,13 @@
 .shot-mark-soft {
   width: auto;
   height: 36%;
-  opacity: .62;
-  filter: blur(1.8px);
-  transform: translateY(-10%);
-  box-shadow: 0 24px 50px -18px rgba(0, 0, 0, .45);
+  border-radius: 0;
+  box-shadow: none;
+  opacity: .58;
+  filter: blur(1.5px);
+  transform: translateY(-4%);
 }
-/* Team 610: the sponsor package and yearbook peeking out from the bottom and fading out */
+/* Team 610: the sponsor package and yearbook peeking out from the bottom and fading to black */
 .shot-papers {
   position: absolute;
   inset: 0;
@@ -518,8 +520,13 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 66%, rgba(0, 0, 0, .55) 84%, transparent 100%);
-  mask-image: linear-gradient(180deg, #000 0%, #000 66%, rgba(0, 0, 0, .55) 84%, transparent 100%);
+}
+.shot-papers::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 68%, rgba(0, 0, 0, .42) 83%, rgba(0, 0, 0, .86) 94%, #000 100%);
+  pointer-events: none;
 }
 .shot-papers img {
   flex: none;
@@ -531,11 +538,11 @@
   transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--r, 0deg));
   transition: transform .9s var(--spring);
 }
-.shot-papers img:nth-child(1) { --r: -7deg; --x: 9%; --y: 40%; }
-.shot-papers img:nth-child(2) { --r: 5deg; --x: -9%; --y: 44%; transition-delay: 40ms; }
+.shot-papers img:nth-child(1) { --r: -7deg; --x: 9%; --y: 56%; }
+.shot-papers img:nth-child(2) { --r: 5deg; --x: -9%; --y: 60%; transition-delay: 40ms; }
 .work-shot .tile-go {
   position: absolute;
-  z-index: 2;
+  z-index: 3;
   top: clamp(14px, 2vw, 20px);
   right: clamp(14px, 2vw, 20px);
   display: grid;
@@ -652,8 +659,8 @@
   .work-next .work-row:hover .work-plus { border-color: var(--ember); color: var(--ember); background: var(--ember-soft); }
 
   .work-shot:hover .tile-go { opacity: 1; transform: none; background: var(--paper); color: var(--ink); }
-  .work-shot:hover .shot-papers img:nth-child(1) { --r: -10deg; --x: 3%; --y: 33%; }
-  .work-shot:hover .shot-papers img:nth-child(2) { --r: 8deg; --x: -3%; --y: 37%; }
+  .work-shot:hover .shot-papers img:nth-child(1) { --r: -10deg; --x: 3%; --y: 48%; }
+  .work-shot:hover .shot-papers img:nth-child(2) { --r: 8deg; --x: -3%; --y: 52%; }
 }
 
 /* Phones, tablets and anything without a pointer: cards */
