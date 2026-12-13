@@ -157,8 +157,6 @@
    plain fade. */
 
 @supports (view-transition-name: none) {
-  .p-logo { view-transition-name: bc-logo; }
-
   ::view-transition-old(root),
   ::view-transition-new(root) {
     animation-duration: .4s;

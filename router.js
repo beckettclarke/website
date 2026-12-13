@@ -106,16 +106,34 @@ async function loadpage(page){
     firstLoad = false;
 
     if (typeof initPage === 'function') initPage(content, name);
-    // Coming back: the card for the page we just left catches its logo
-    if (canVT) nameLogo(content, prev, true);
+    // Logo hand-off: either arriving at a project page from its card, or
+    // returning from a project page whose logo was in view back to its card
+    if (canVT) {
+      if (handoffIn) {
+        const logo = content.querySelector('.p-logo');
+        if (isInView(logo)) logo.style.viewTransitionName = 'bc-logo';
+      } else if (handoffOut) {
+        nameLogo(content, prev, true);
+      }
+    }
     log(`Page loaded: ${name}`, 'darkgreen', '✅ Loaded');
   };
 
   if (!canVT) return swap();
 
-  // Going in: a card that leads to this page hands its logo to the page title
+  // Only hand off a logo when moving between a card (data-morph) and its
+  // project page (.p-logo), and only while the departing logo is on screen.
+  // Switching between two work pages just cross-fades.
   clearLogo();
-  nameLogo(content, name, false);
+  const handoffIn = html.includes('p-logo') && nameLogo(content, name, false);
+  let handoffOut = false;
+  if (!handoffIn && html.includes('data-morph')) {
+    const prevLogo = content.querySelector('.p-logo');
+    if (isInView(prevLogo)) {
+      prevLogo.style.viewTransitionName = 'bc-logo';
+      handoffOut = true;
+    }
+  }
   const root = document.documentElement;
   root.classList.add('vt');
   let vt;
@@ -130,24 +148,29 @@ async function loadpage(page){
 }
 
 // ===[ Logo hand-off ]===
-// Cards mark their logo with data-morph. For the length of a page transition
-// it shares a view-transition-name with the page title's logo (.p-logo in
-// motion.css), so the browser moves one into the other.
+// Cards mark their logo with data-morph. When navigating between a card and
+// its project page, both elements share view-transition-name: bc-logo so the
+// browser moves one into the other.
+function isInView(el){
+  if (!el) return false;
+  const r = el.getBoundingClientRect();
+  return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < window.innerHeight;
+}
 function nameLogo(scope, route, arriving){
   for (const img of scope.querySelectorAll('a[href] [data-morph]')) {
     const href = img.closest('a').getAttribute('href');
     if (routeName(new URL(href, ORIGIN).pathname) !== route) continue;
-    const r = img.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > window.innerHeight) return;
+    if (!isInView(img)) return false;
     img.style.viewTransitionName = 'bc-logo';
     // Its card is still waiting to be revealed; show it now so the logo lands on something
     const card = arriving && img.closest('[data-reveal]');
     if (card) card.removeAttribute('data-reveal');
-    return;
+    return true;
   }
+  return false;
 }
 function clearLogo(){
-  document.querySelectorAll('[data-morph]').forEach(el => { el.style.viewTransitionName = ''; });
+  document.querySelectorAll('[data-morph], .p-logo').forEach(el => { el.style.viewTransitionName = ''; });
 }
 
 setTimeout(checkpage, 0);
