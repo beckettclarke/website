@@ -71,7 +71,7 @@ img { display: block; }
   text-decoration: none;
 }
 .btn:hover { text-decoration: none; }
-.btn img { filter: invert(1); margin-top: -3px; }
+.btn--primary img { filter: invert(1); margin-top: -3px; }
 
 /* Local navigation */
 .nav {
@@ -145,11 +145,19 @@ h1 > span:last-child {
   color: var(--muted);
   text-wrap: balance;
 }
-.btn-row, .more { display: flex; align-items: center; }
-.btn-row { gap: 28px; flex-wrap: wrap; }
-.more { min-height: 44px; gap: 8px; text-decoration: none; font-size: 1.0625rem; font-weight: 500; }
-.more svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.meta { color: var(--muted); font-size: .875rem; letter-spacing: 0; margin-top: 16px; }
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  text-align: center;
+  scroll-margin-top: calc(var(--nav) + 24px);
+}
+.btn--secondary { color: var(--accent); background: transparent; border: 1px solid currentColor; }
+.meta { color: var(--muted); font-size: .875rem; letter-spacing: 0; margin-top: 12px; }
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .btn-row .btn { padding-inline: 14px; font-size: .9375rem; }
+  .meta { font-size: .8125rem; }
+}
 .hero__media {
   display: block;
   width: 100%;
@@ -375,11 +383,11 @@ li::before {
   .hero { padding-block: calc(var(--nav) + 24px) 12px; }
   h1 { font-size: clamp(2.5rem, 13.3vw, 4rem); }
   .hero__lead { font-size: 1.125rem; margin: 20px auto; }
-  .hero__media { width: min(100%, 40svh); }
+  .hero__media { width: min(100%, 36svh); }
   .hero__grid { gap: 0; }
-  .btn-row { gap: 2px; flex-direction: column; }
+  .btn-row { align-self: center; flex-direction: column; }
+  .btn-row .btn { width: 100%; }
   .btn { min-height: 48px; font-size: 1rem; }
-  .more { font-size: 1rem; }
   .meta { font-size: .8125rem; margin-top: 4px; text-wrap: balance; }
   .section { padding-block: calc(var(--nav) + 32px) 40px; }
   .walkthrough { margin-top: 24px; gap: 24px; }
@@ -405,7 +413,7 @@ li::before {
   .hero { padding-block: calc(var(--nav) + 16px) 12px; }
   h1 { font-size: clamp(2.25rem, 6.5svh, 12vw); }
   .hero__lead { margin: 14px auto; }
-  .hero__media { width: min(100%, 34svh); }
+  .hero__media { width: min(100%, 25svh); }
 }
 
 @media (forced-colors: active) {

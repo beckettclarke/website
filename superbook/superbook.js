@@ -12,7 +12,7 @@ fetch('https://slop.beckettclarke.ca/superbook/updates/updates.json', { cache: '
   .catch(() => {}); // The requirements are still useful if the feed is offline.
 
 document.querySelectorAll('[data-download]').forEach(link => {
-  link.addEventListener('click', () => window.posthog?.capture('superbook_download'));
+  link.addEventListener('click', () => window.posthog?.capture('superbook_download', { platform: link.dataset.download }));
 });
 
 const picker = document.querySelector('.picker');

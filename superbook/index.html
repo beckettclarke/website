@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
-<title>Superbook for Mac — Make the inaccessible accessible</title>
-<meta name="description" content="Superbook uses AI to describe what your screen reader can’t see. Turn images, charts, and equations on your Mac into text you can copy.">
+<title>Superbook for Mac and Windows — Make the inaccessible accessible</title>
+<meta name="description" content="Superbook uses AI to describe what your screen reader can’t see. Turn images, charts, and equations on your Mac or PC into text you can copy.">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
 <link rel="canonical" href="https://beckettclarke.ca/superbook/">
 <link rel="icon" href="favicon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://beckettclarke.ca/superbook/">
-<meta property="og:title" content="Superbook for Mac — Make the inaccessible accessible">
+<meta property="og:title" content="Superbook for Mac and Windows — Make the inaccessible accessible">
 <meta property="og:description" content="Superbook uses AI to describe what your screen reader can’t see.">
 <meta property="og:image" content="https://beckettclarke.ca/superbook/share.jpg">
 <meta property="og:image:alt" content="A blue glass Accessibility symbol beside the words Make the inaccessible accessible.">
@@ -51,7 +51,7 @@
         <a href="#shortcuts">Shortcuts</a>
         <a href="#setup">Setup</a>
       </nav>
-      <a class="btn btn--primary" href="https://slop.beckettclarke.ca/superbook/updates/Superbook.dmg" aria-label="Download Superbook for Mac" data-download>Download</a>
+      <a class="btn btn--primary" href="#downloads">Download</a>
     </div>
   </div>
 </header>
@@ -63,16 +63,24 @@
         <div class="hero__text">
           <h1 id="slogan">Make the <br>inaccessible <br><span>accessible.</span></h1>
           <p class="hero__lead">Superbook uses AI to describe what your screen reader can’t see.</p>
-          <div class="btn-row">
-            <a class="btn btn--primary" href="https://slop.beckettclarke.ca/superbook/updates/Superbook.dmg" id="download" data-download>
-              <img src="assets/icons/apple.svg" alt="" width="17" height="21">
-              Download for Mac
-            </a>
-            <a class="more" href="#how-it-works">See how it works
-              <svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="m2 2 6 6-6 6"/></svg>
-            </a>
+          <div class="btn-row" id="downloads" role="group" aria-label="Download Superbook" tabindex="-1">
+            <div>
+              <a class="btn btn--primary" href="https://slop.beckettclarke.ca/superbook/updates/Superbook.dmg" id="download" data-download="mac" aria-describedby="meta">
+                <img src="assets/icons/apple.svg" alt="" width="17" height="21">
+                Download for Mac
+              </a>
+              <p class="meta" id="meta"><span id="version"></span>macOS 14+<br>Notarized by Apple</p>
+            </div>
+            <div>
+              <a class="btn btn--secondary" href="https://slop.beckettclarke.ca/superbook/updates/Superbook-Windows-Beta-x64.exe" data-download="windows-x64" aria-describedby="windows-meta" download>
+                <img src="assets/icons/windows.svg" alt="" width="18" height="18">
+                Download Windows beta
+              </a>
+              <p class="meta"><span id="windows-meta">Windows 10+ · x64 · Unsigned</span><br>
+                <a href="https://slop.beckettclarke.ca/superbook/updates/Superbook-Windows-Beta-arm64.exe" data-download="windows-arm64" aria-label="Download for Arm64, Windows beta, unsigned" download>Download for Arm64</a>
+              </p>
+            </div>
           </div>
-          <p class="meta" id="meta"><span id="version"></span>macOS 14 or later · Notarized by Apple</p>
         </div>
         <picture class="hero__media">
           <source media="(prefers-color-scheme: dark)" srcset="accessibility-dark-small.webp 768w, accessibility-dark.webp 1254w" sizes="(max-width: 525px) 94vw, 640px">
@@ -88,8 +96,8 @@
       <div class="walkthrough">
         <div class="instructions">
           <p><b>Set your prompt.</b> In Superbook’s Prompt settings, enter “Describe my screen in plain text.”</p>
-          <p><b>Press Right Option and period.</b> Superbook sends a screenshot to your chosen AI model through OpenRouter.</p>
-          <p><b>Press Right Option and C</b> to copy the answer from the corner of your screen. Paste it into Notes so your screen reader can read it aloud.</p>
+          <p><b>Capture your screen.</b> Press Right Option and period on Mac or Ctrl, Alt and period on Windows. Superbook sends the screenshot to your model through OpenRouter.</p>
+          <p><b>Copy the answer.</b> Press Right Option and C on Mac, or Ctrl, Alt and C on Windows. Paste it into a text editor for your screen reader.</p>
         </div>
         <div class="demo" data-visual>
           <div class="ui frame app-frame">
@@ -133,7 +141,7 @@
 
   <section class="section" id="shortcuts" aria-labelledby="keys-heading">
     <div class="wrap">
-      <h2 id="keys-heading">Keyboard shortcuts.</h2>
+      <h2 id="keys-heading">Mac keyboard shortcuts.</h2>
       <p class="intro">Use the Option <span aria-hidden="true">(⌥)</span>, Command <span aria-hidden="true">(⌘)</span>, and Shift <span aria-hidden="true">(⇧)</span> keys on the right. Your app keeps keyboard focus.</p>
       <table aria-labelledby="keys-heading">
         <thead class="sr-only"><tr><th scope="col">Action</th><th scope="col">Shortcut</th></tr></thead>
@@ -155,14 +163,14 @@
 <footer class="closing" id="setup" aria-labelledby="setup-heading">
   <div class="wrap">
     <div class="closing__cta">
-      <h2 id="setup-heading">Set up Superbook.</h2>
+      <h2 id="setup-heading">Set up Superbook on Mac.</h2>
       <ol role="list">
         <li><b>Install the app.</b> Open the download, drag Superbook into Applications, then open it on your Mac.</li>
         <li><b>Enter your license key.</b> You can also find this field in Settings under License.</li>
         <li><b>Allow access.</b> Superbook uses Accessibility for keyboard shortcuts and Screen Recording for screenshots. Relaunch when prompted.</li>
         <li><b>Connect your model.</b> If your license doesn’t include OpenRouter, add an <a href="https://openrouter.ai/keys">OpenRouter API key</a> in General settings. You pay OpenRouter directly and can check costs under Usage.</li>
       </ol>
-      <a class="btn btn--primary" href="https://slop.beckettclarke.ca/superbook/updates/Superbook.dmg" data-download>
+      <a class="btn btn--primary" href="https://slop.beckettclarke.ca/superbook/updates/Superbook.dmg" data-download="mac">
         <img src="assets/icons/apple.svg" alt="" width="17" height="21" loading="lazy">Download for Mac
       </a>
     </div>
