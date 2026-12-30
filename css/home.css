@@ -868,6 +868,149 @@
 .ta-badge img { width: 62%; height: 62%; object-fit: contain; }
 .app-hero:hover .ta-badge { transform: translate(-50%, -50%) rotate(calc(var(--r) * -.6)) scale(1.08); }
 
+/* Tuff Browser: its window over the sea from gettuff.app. The tabs start down
+   the side and move to the top on hover, as they can in the app */
+.tb-art { container-type: inline-size; background: #101011; color: #fff; }
+.tb-art > .tb-sea {
+  position: absolute;
+  top: -22cqw;
+  left: -5cqw;
+  width: 150cqw;
+  max-width: none;
+  height: auto;
+  filter: brightness(.95);
+  animation: tb-drift 16s ease-in-out infinite alternate;
+}
+@keyframes tb-drift {
+  from { transform: translate(-1.5%, .8%) scale(1.04); }
+  to { transform: translate(1.5%, -.8%) scale(1.04); }
+}
+.tb-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, rgba(10, 10, 11, .65), transparent 60%);
+}
+.tb-brand { position: absolute; z-index: 2; left: 4.6cqw; bottom: 4.6cqw; }
+.tb-mark { width: 7.6cqw; margin-bottom: 2.2cqw; }
+.tb-name { font-size: 8.6cqw; font-weight: 800; letter-spacing: -.045em; line-height: .95; }
+.tb-tag {
+  margin-top: 1.6cqw;
+  font: 500 2.7cqw/1.5 'Schibsted Grotesk', var(--sans);
+  letter-spacing: -.028em;
+  color: rgba(255, 255, 255, .8);
+}
+
+/* The window. One --u is one point in the Mac app, and the sizes are the app's
+   own. Each piece has a place (x, y, w, h) with the tabs at the side, and
+   another with them on top */
+.tb-win {
+  --u: .117cqw;
+  --move: .8s cubic-bezier(.32, .72, 0, 1);
+  position: absolute;
+  z-index: 2;
+  top: 5cqw;
+  left: 40cqw;
+  width: calc(var(--u) * 560);
+  height: 60cqw;
+  overflow: hidden;
+  border-radius: calc(var(--u) * 16);
+  background: #2a2a2a;
+  box-shadow: 0 0 0 max(1px, .1cqw) rgba(255, 255, 255, .18), 0 2cqw 6cqw rgba(0, 0, 0, .73);
+  font: 500 calc(var(--u) * 13)/1 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  letter-spacing: normal;
+  color: rgba(255, 255, 255, .66);
+}
+.tb-e {
+  position: absolute;
+  left: calc(var(--u) * var(--x));
+  top: calc(var(--u) * var(--y));
+  width: calc(var(--u) * var(--w));
+  height: calc(var(--u) * var(--h));
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  transition: left var(--move), top var(--move), width var(--move), height var(--move), opacity .4s, background-color .5s;
+}
+.tb-win b { position: relative; font-weight: inherit; transition: opacity .4s; }
+.tb-win img, .tb-win svg { flex: none; }
+.tb-win svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tb-win .tb-solid { fill: currentColor; stroke: none; }
+
+.tb-lights { --x: 12; --y: 13; --w: 60; --h: 14; gap: calc(var(--u) * 9); }
+.app-hero:hover .tb-lights { --x: 13; --y: 15; }
+.tb-lights i { flex: none; width: calc(var(--u) * 14); height: calc(var(--u) * 14); border-radius: 50%; background: #ec6a5e; }
+.tb-lights i:nth-child(2) { background: #f5bf00; }
+.tb-lights i:nth-child(3) { background: #4fbe0c; }
+
+.tb-ico { --x: calc(144 + 29 * var(--i)); --y: 12.5; --w: 15; --h: 15; }
+.app-hero:hover .tb-ico { --x: calc(16 + 29 * var(--i)); --y: 52; }
+.tb-ico svg { width: 100%; }
+.tb-win .tb-toggle { --x: 90; --y: 11.5; --w: 17; --h: 17; }
+.app-hero:hover .tb-toggle { opacity: 0; }
+
+/* Solid, so the pinned sites pass behind it on their way up */
+.tb-url {
+  --x: 10; --y: 40; --w: 212; --h: 36;
+  z-index: 1;
+  padding-left: calc(var(--u) * 12);
+  border-radius: calc(var(--u) * 10);
+  background: #3d3d3d;
+  font-size: calc(var(--u) * 13.5);
+  color: rgba(255, 255, 255, .92);
+}
+.app-hero:hover .tb-url { --x: 104; --y: 45; --w: 292; --h: 30; }
+.tb-url svg { position: absolute; right: calc(var(--u) * 10); width: calc(var(--u) * 14); opacity: 0; transition: opacity .3s; }
+.app-hero:hover .tb-url svg { opacity: .6; }
+
+.tb-ext { --x: calc(10 + 32 * var(--i)); --y: 83; --w: 28; --h: 28; justify-content: center; border-radius: calc(var(--u) * 8); background: rgba(255, 255, 255, .06); }
+.app-hero:hover .tb-ext { --x: calc(402 + 30 * var(--i)); --y: 45; --h: 30; }
+.tb-ext img { width: calc(var(--u) * 16); }
+
+.tb-fav { --x: calc(10 + 73.33 * var(--i)); --y: 119; --w: 65.3; --h: 44; justify-content: center; border-radius: calc(var(--u) * 10); background: rgba(255, 255, 255, .08); }
+.app-hero:hover .tb-fav { --x: calc(84 + 32 * var(--i)); --y: 7; --w: 30; --h: 30; background: rgba(255, 255, 255, .06); }
+.tb-fav img { width: calc(var(--u) * 17); height: calc(var(--u) * 17); object-fit: contain; }
+
+.tb-space { --x: 18; --y: 167; --w: 150; --h: 34; gap: calc(var(--u) * 9); font-weight: 600; color: rgba(255, 255, 255, .5); }
+.app-hero:hover .tb-space { --x: 566; --y: 43; }
+.tb-space svg { width: calc(var(--u) * 14); }
+
+.tb-row { --x: 8; --w: 216; --h: 32; gap: calc(var(--u) * 8); padding-left: calc(var(--u) * 8); overflow: hidden; border-radius: calc(var(--u) * 9); }
+.app-hero:hover .tb-row { --y: 7; --h: 30; }
+.tb-row img { position: relative; width: calc(var(--u) * 16); height: calc(var(--u) * 16); object-fit: contain; }
+.tb-row svg { width: calc(var(--u) * 14); margin: 0 calc(var(--u) * 1); }
+.tb-pin { --y: calc(201 + 32 * var(--i)); }
+.app-hero:hover .tb-pin { --x: calc(190 + 32 * var(--i)); --w: 30; background: rgba(255, 255, 255, .06); }
+.tb-new { --y: 278; color: rgba(255, 255, 255, .45); }
+.app-hero:hover .tb-new { --x: 531; --w: 30; }
+.app-hero:hover :is(.tb-pin, .tb-new) b { opacity: 0; }
+.tb-tab { --y: calc(310 + 32 * var(--i)); color: rgba(255, 255, 255, .86); }
+.app-hero:hover .tb-tab { --x: calc(264 + 123 * var(--i)); --w: 120; background: rgba(255, 255, 255, .04); }
+.tb-tab.is-on, .app-hero:hover .tb-tab.is-on { background: rgba(255, 255, 255, .15); color: #fff; }
+.tb-tab.is-on img { border-radius: 22%; }
+
+/* The dividers: one across the sidebar, two between the tabs on top */
+.tb-line { --x: 20; --y: 271; --w: 192; --h: 1; min-height: .5px; background: rgba(255, 255, 255, .14); }
+.app-hero:hover .tb-line { opacity: 0; }
+.tb-sep { --x: calc(184 + 74 * var(--i)); --y: 14; --w: 1; --h: 16; min-width: .5px; background: rgba(255, 255, 255, .14); opacity: 0; }
+.app-hero:hover .tb-sep { opacity: 1; }
+
+.tb-page {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--u) * 5);
+  right: calc(var(--u) * 5);
+  bottom: 0;
+  left: calc(var(--u) * 232);
+  overflow: hidden;
+  border-radius: calc(var(--u) * 10);
+  background: #101011;
+  transition: left var(--move), top var(--move);
+}
+.app-hero:hover .tb-page { top: calc(var(--u) * 83); left: calc(var(--u) * 6); }
+.tb-page img { width: 100%; }
+
 /* ---- A smaller card: a third of the row, quieter caption ---- */
 /* Plain: no picture, just the icon, name and Open, in an outlined card */
 .app-plain figcaption {

@@ -115,7 +115,7 @@
     <div class="sec-h" data-reveal>
       <div class="sec-t">
         <span class="lp lp-apps" aria-hidden="true">
-          <img src="icons/tuffagent.png" alt=""><img src="icons/tufflyrics.png" alt=""><img src="icons/pastezonefull.png" alt=""><img src="icons/imagesnapfull.png" alt="">
+          <img src="icons/tuffagent.png" alt=""><img src="icons/tuffbrowser.png" alt=""><img src="icons/pastezonefull.png" alt=""><img src="icons/imagesnapfull.png" alt="">
         </span>
         <h2 class="title">Apps</h2>
       </div>
@@ -164,6 +164,55 @@
       end of Docket -->
 
       <figure class="app-hero" data-reveal style="--d:1">
+        <div nodrag class="frame app-hero-art tb-art">
+          <img class="tb-sea" src="res/tuffbrowser/wave.webp" width="1500" height="1094" loading="lazy" alt="">
+          <div class="tb-brand">
+            <svg class="tb-mark" viewBox="0 0 175 158" aria-hidden="true"><path fill="currentColor" d="M174.69 41.6091C175.073 42.8919 174.113 44.1818 172.774 44.1818H113.122C112.394 44.1818 111.725 44.5766 111.372 45.2128L49.4915 156.938C48.6347 158.485 46.3393 158.24 45.8275 156.548L29.4942 102.522C29.3373 102.003 29.3978 101.443 29.6617 100.969L59.6587 47.1556C60.4018 45.8225 59.438 44.1818 57.9118 44.1818H13.7204C12.8315 44.1818 12.0492 43.5952 11.8003 42.7418L0.0806519 2.56C-0.292681 1.28 0.667318 0 2.00065 0H160.765C161.649 0 162.428 0.580327 162.681 1.42729L174.69 41.6091Z"/></svg>
+            <div class="tb-name">Tuff<br>Browser</div>
+            <p class="tb-tag">A native browser<br>for your Mac.</p>
+          </div>
+          <!-- The browser window, drawn piece by piece so each part can travel from
+               the sidebar to the top when the tabs change sides (css/home.css) -->
+          <div class="tb-win" aria-hidden="true">
+            <span class="tb-e tb-lights"><i></i><i></i><i></i></span>
+            <span class="tb-e tb-ico tb-toggle"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M9 4v16M5.2 8h1M5.2 11h1M5.2 14h1"/></svg></span>
+            <span class="tb-e tb-ico" style="--i:0"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></span>
+            <span class="tb-e tb-ico" style="--i:1; opacity:.5"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+            <span class="tb-e tb-ico" style="--i:2"><svg viewBox="0 0 24 24"><path d="M12.6 5.4A7.9 7.9 0 1 0 19.9 13.3M9.4 1.6l3.9 3.8-3.9 3.8"/></svg></span>
+            <span class="tb-e tb-url">gettuff.app<svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.8 6.3.8-4.6 4.3 1.2 6.3L12 17.1l-5.6 3.1 1.2-6.3L3 9.6l6.3-.8z"/></svg></span>
+            <span class="tb-e tb-ext" style="--i:0"><img src="icons/tuffagent.png" loading="lazy" alt=""></span>
+            <span class="tb-e tb-ext" style="--i:1"><img src="res/tuffbrowser/1password.webp" loading="lazy" alt=""></span>
+            <span class="tb-e tb-ext" style="--i:2"><img src="res/tuffagent/claude.svg" loading="lazy" alt=""></span>
+            <span class="tb-e tb-ext" style="--i:3"><img src="res/tuffbrowser/sponsorblock.webp" loading="lazy" alt=""></span>
+            <span class="tb-e tb-ext" style="--i:4"><img src="res/tuffbrowser/darkreader.webp" loading="lazy" alt=""></span>
+            <span class="tb-e tb-fav" style="--i:0"><img src="res/tuffbrowser/spotify.svg" loading="lazy" alt=""></span>
+            <span class="tb-e tb-fav" style="--i:1"><img src="res/tuffbrowser/notion.svg" loading="lazy" alt=""></span>
+            <span class="tb-e tb-fav" style="--i:2"><img src="res/tuffbrowser/gmail.svg" loading="lazy" alt=""></span>
+            <span class="tb-e tb-space"><svg class="tb-solid" viewBox="0 0 24 24"><path d="M14.7 3.2c2.6-.9 5 .2 6.8 2.2l1 1.1-2.9 2.9-1.6-.5-1.4 1.4.2 1-1.4 1.4-1.2-1.2-8.9 9.4a1.9 1.9 0 0 1-2.8-2.7l9.4-8.9-1.1-1.1z"/></svg>Projects</span>
+            <span class="tb-e tb-row tb-pin" style="--i:0"><img src="res/tuffbrowser/github.svg" loading="lazy" alt=""><b>GitHub</b></span>
+            <span class="tb-e tb-row tb-pin" style="--i:1"><img src="res/tuffbrowser/figma.svg" loading="lazy" alt=""><b>Figma</b></span>
+            <span class="tb-e tb-line"></span>
+            <span class="tb-e tb-row tb-new"><svg viewBox="0 0 24 24"><path d="M12 4.5v15M4.5 12h15"/></svg><b>New Tab</b></span>
+            <span class="tb-e tb-row tb-tab is-on" style="--i:0"><img src="icons/tuffbrowser.png" loading="lazy" alt=""><b>Tuff Browser</b></span>
+            <span class="tb-e tb-row tb-tab" style="--i:1"><img src="res/tuffbrowser/youtube.svg" loading="lazy" alt=""><b>YouTube</b></span>
+            <span class="tb-e tb-sep" style="--i:0"></span>
+            <span class="tb-e tb-sep" style="--i:1"></span>
+            <span class="tb-page"><img src="res/tuffbrowser/page.webp" loading="lazy" alt=""></span>
+          </div>
+        </div>
+        <figcaption>
+          <img class="app-hero-icon" src="icons/tuffbrowser.png" alt="">
+          <div class="app-hero-t">
+            <h3 class="app-hero-name">Tuff Browser</h3>
+            <p class="dim">A native browser for the Mac.</p>
+          </div>
+          <span class="app-open" aria-hidden="true">Open <span class="arr"><i class="fa-regular fa-arrow-up-right"></i></span></span>
+        </figcaption>
+        <a class="app-hero-link" href="https://gettuff.app" aria-label="Open Tuff Browser"></a>
+      </figure>
+
+      <!-- TuffLyrics: hidden for now. To bring it back, delete this line and the closing marker below.
+      <figure class="app-hero" data-reveal style="--d:1">
         <div nodrag class="frame app-hero-art tl-art">
           <div class="tl-brand">
             <span class="tl-name"><svg class="tl-logo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#1ed760"/><g stroke="#121212" stroke-width="6.5" stroke-linecap="round"><path d="M17.5 22.5h27"/><path d="M17.5 32.5h18"/><path d="M17.5 42.5h23"/></g></svg>TuffLyrics</span>
@@ -186,6 +235,7 @@
         </figcaption>
         <a class="app-hero-link" href="https://tufflyrics.beckettclarke.ca" aria-label="Open TuffLyrics"></a>
       </figure>
+      end of TuffLyrics -->
 
       <!-- Orbit: hidden for now. Working name; art and icon are placeholders.
       <figure class="app-hero" data-reveal style="--d:1">
