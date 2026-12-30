@@ -790,16 +790,83 @@
 .tl-win video { width: 100%; height: 100%; object-fit: cover; }
 .app-hero:hover .tl-win { transform: translateY(-1.6cqw); }
 
-/* TuffAgent: the same treatment, a warm glow and the agent at work in a browser */
+/* TuffAgent: its link preview rebuilt live. Three side panels fanned out below
+   the name, with the models it runs on floating either side */
 .ta-art {
-  background:
-    radial-gradient(55% 70% at 75% 95%, rgba(240, 140, 40, .3), transparent 70%),
-    radial-gradient(50% 60% at 15% 20%, rgba(255, 255, 255, .05), transparent 70%),
-    linear-gradient(#141210, #0b0a09);
+  container-type: inline-size;
+  background: radial-gradient(ellipse 94% 94% at 50% 105%, #53555d, #383940 35%, #1c1d22 58%, #0d0d10 78%, #030304);
+  color: #fafafa;
 }
-.ta-logo { width: 6cqw; height: 6cqw; border-radius: 23%; }
-.ta-win { aspect-ratio: 1400 / 778; }
-.ta-win img { width: 100%; height: 100%; object-fit: cover; }
+.ta-name {
+  position: absolute;
+  top: 6.2cqw;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.9cqw;
+  font-size: 9.5cqw;
+  font-weight: 800;
+  letter-spacing: -.047em;
+  line-height: 1;
+}
+.ta-mark { position: relative; top: .25cqw; width: .89em; overflow: visible; }
+.ta-tag {
+  position: absolute;
+  top: 17.5cqw;
+  width: 100%;
+  font: 500 3.6cqw/1.55 'Schibsted Grotesk', var(--sans);
+  letter-spacing: -.03em;
+  color: #c7c7ce;
+  text-align: center;
+}
+.ta-fan { position: absolute; inset: 28.3cqw 0 0; }
+/* The panels sink into the dark at the bottom edge */
+.ta-fan::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 58%, rgba(3, 3, 4, .6));
+}
+.ta-fan img {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 46cqw;
+  height: auto;
+  border-radius: 2cqw;
+  box-shadow: 0 0 0 max(1px, .125cqw) rgba(255, 255, 255, .27), 0 2.5cqw 5.5cqw rgba(0, 0, 0, .67);
+  transform: translate(-50%, var(--lift, 0));
+  transform-origin: center top;
+}
+.ta-fan :is(.ta-l, .ta-r) { top: 6.4cqw; width: 39.6cqw; filter: brightness(.85); }
+.ta-fan .ta-l { transform: translate(-125%, var(--lift, 0)) rotate(-9deg); }
+.ta-fan .ta-r { transform: translate(25%, var(--lift, 0)) rotate(9deg); }
+.app-hero:hover .ta-fan { --lift: -1.4cqw; }
+.ta-badge {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  display: grid;
+  place-items: center;
+  width: 8.3cqw;
+  height: 8.3cqw;
+  border: max(1px, .15cqw) solid rgba(255, 255, 255, .21);
+  border-radius: 27%;
+  background: linear-gradient(145deg, #313134, #101012 80%);
+  box-shadow: inset 0 .17cqw .1cqw rgba(255, 255, 255, .12), 0 1.8cqw 3cqw -.8cqw rgba(0, 0, 0, .8);
+  transform: translate(-50%, -50%) rotate(var(--r));
+  transition: transform 1.1s var(--ease) calc(var(--n) * 18ms);
+  animation: ta-float 3.6s ease-in-out calc(var(--n) * -.6s) infinite alternate;
+}
+/* The tiles bob on their own, slightly out of step. On hover the panels slide
+   up, while the tiles grow a little and ease over to the other side */
+@keyframes ta-float {
+  from { translate: 0 .4cqw; }
+  to { translate: 0 -.4cqw; }
+}
+.ta-badge img { width: 62%; height: 62%; object-fit: contain; }
+.app-hero:hover .ta-badge { transform: translate(-50%, -50%) rotate(calc(var(--r) * -.6)) scale(1.08); }
 
 /* ---- A smaller card: a third of the row, quieter caption ---- */
 /* Plain: no picture, just the icon, name and Open, in an outlined card */
